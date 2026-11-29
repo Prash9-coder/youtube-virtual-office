@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual AI YouTube Office</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <div class="logo-box">⚡</div>
+      <div>
+        <h1>Virtual AI YouTube Office</h1>
+        <p class="subtitle">100% Local AI Team — Tech Course Studio & Channel Manager</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <button type="button" class="btn btn-ghost" id="btnGuide">📖 How to Use Guide</button>
+      <div class="header-badges" id="systemBadges">
+        <span class="pill pill-muted">Checking Ollama...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" id="guidePanel" style="display:none;">
+      <div class="panel-head">
+        <h2>📖 Virtual AI YouTube Office — Quick Guide</h2>
+      </div>
+      <div class="guide-grid">
+        <div class="guide-step">
+          <strong>Step 1: My Own Content vs AI Mode</strong>
+          Mee dhaggara notes/code unte <b>📝 My Own Content</b> tab lo paste cheyyandi or <code>.md/.py</code> file upload cheyyandi. Leka AI topic ivvandi!
+        </div>
+        <div class="guide-step">
+          <strong>Step 2: Pick Natural Voice (Tenglish / EN)</strong>
+          Narrator Voice lo <b>Mohan / Shruti (Telugu+English Neural)</b> or <b>Prabhat (Indian EN)</b> select cheskondi — Telugu words Telugu accent tho &amp; tech terms English lo matladuthundhi!
+        </div>
+        <div class="guide-step">
+          <strong>Step 3: 20fps Human Typing Studio</strong>
+          Karthik mee code ni copy-paste la kakunda blinking cursor tho human type chesthunattu 1080p lo live record chesthadu + sandbox stdout chupisthadu.
+        </div>
+        <div class="guide-step">
+          <strong>Step 4: Edit Any Scene or Record Own Mic</strong>
+          Preview lo prathi scene kinda <b>Edit / Record Mic Voiceover</b> untundhi — mee own voice record chesi aa okka scene ne seconds lo re-render cheskovachu!
+        </div>
+      </div>
+    </section>
+    <!-- 5 Virtual Employee Desks -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>🏢 Virtual Office Floor (5 AI Employees)</h2>
+        <span class="hint" id="officeStateHint">Live status refreshes automatically</span>
+      </div>
+      <div class="desks-grid" id="desksGrid"></div>
+    </section>
+
+    <!-- Main Workspace: Left = Course Creator & List | Right = CEO Review & Logs -->
+    <div class="two-col">
+      <div class="stack">
+        <!-- Course Studio Launcher -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>🚀 Assign New Course to Office</h2>
+            <button class="btn btn-ghost" id="btnSuggest">✨ Ask Priya for Ideas</button>
+          </div>
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" id="tabBtnAi">🤖 AI Generates Course</button>
+            <button type="button" class="tab-btn" id="tabBtnCustom">📝 My Own Content (Script &amp; Code)</button>
+          </div>
+
+          <div id="panelAiCourse">
+            <div class="ideas-row" id="ideasRow"></div>
+            <form id="createCourseForm" class="form-grid">
+              <div class="field span-2">
+                <label for="topicInput">Course Topic</label>
+                <input id="topicInput" type="text" placeholder="e.g., Python Decorators & Closures" required />
+              </div>
+              <div class="field">
+                <label for="langSelect">Course Language</label>
+                <select id="langSelect">
+                  <option value="tenglish">Tenglish (Romanized Telugu + English)</option>
+                  <option value="en">English (Global Tech)</option>
+                  <option value="te">Telugu (తెలుగు)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="voiceSelect">Narrator Voice</label>
+                <select id="voiceSelect"></select>
+              </div>
+              <div class="field">
+                <label for="durationInput">Target Length (min)</label>
+                <input id="durationInput" type="number" min="3" max="45" value="18" />
+              </div>
+              <div class="field">
+                <label for="modulesInput">Modules (Chapters)</label>
+                <input id="modulesInput" type="number" min="1" max="10" value="5" />
+              </div>
+              <div class="field">
+                <label for="aiStyleSelect">Visual Style Preset</label>
+                <select id="aiStyleSelect">
+                  <option value="telugu_tutor">Telugu Tech Tutor (Diagrams + Live Split)</option>
+                  <option value="dark_studio">Classic Dark Code Studio</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label class="check-label">
+                  <input id="aiCaptionsCheck" type="checkbox" checked />
+                  <span>Show bottom captions bar</span>
+                </label>
+              </div>
+              <div class="field checkbox-field span-2">
+                <label class="check-label">
+                  <input id="compactCheck" type="checkbox" checked />
+                  <span>Fast Preview Mode (2 scenes/module)</span>
+                </label>
+              </div>
+              <div class="span-2 actions-row">
+                <button type="submit" class="btn btn-primary" id="btnLaunch">🎬 Start Virtual Office Production</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="panelCustomCourse" style="display:none;">
+            <form id="customCourseForm" class="form-grid">
+              <div class="field span-2">
+                <label for="customTopicInput">Course Title / Topic</label>
+                <input id="customTopicInput" type="text" placeholder="e.g., Python Functions & Decorators in Tenglish" required />
+              </div>
+              <div class="field">
+                <label for="customLangSelect">Caption &amp; Script Language</label>
+                <select id="customLangSelect">
+                  <option value="tenglish">Tenglish (Romanized Telugu + English)</option>
+                  <option value="en">English</option>
+                  <option value="te">Telugu (తెలుగు)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="customVoiceSelect">Narrator Voice</label>
+                <select id="customVoiceSelect"></select>
+              </div>
+              <div class="field span-2">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+                  <label for="customContentText" style="margin:0;">Paste Your Content (Markdown / Script + Code Blocks)</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input type="file" id="customFileInput" accept=".md,.txt,.py,.js,.ts" style="font-size:0.76rem;max-width:190px;" />
+                    <button type="button" class="btn btn-ghost" id="btnLoadSample" style="padding:5px 10px;font-size:0.76rem;">📄 Load Sample Template</button>
+                  </div>
+                </div>
+                <textarea id="customContentText" rows="10" placeholder="## Module 1: Intro&#10;Ippudu manam Python decorator step by step chuddham mama!&#10;&#10;```python&#10;def greet():&#10;    print('Namaskaram Mama!')&#10;greet()&#10;```" required></textarea>
+              </div>
+              <div class="field">
+                <label for="customStyleSelect">Visual Style Preset</label>
+                <select id="customStyleSelect">
+                  <option value="telugu_tutor">Telugu Tech Tutor (Diagrams + Live Split)</option>
+                  <option value="dark_studio">Classic Dark Code Studio</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label class="check-label">
+                  <input id="customCaptionsCheck" type="checkbox" checked />
+                  <span>Show bottom captions bar</span>
+                </label>
+              </div>
+              <div class="field checkbox-field span-2">
+                <label class="check-label">
+                  <input id="adaptAiCheck" type="checkbox" />
+                  <span>Polish my bullet notes into conversational Tenglish with AI (keeps my exact code untouched)</span>
+                </label>
+              </div>
+              <div class="span-2 actions-row">
+                <button type="submit" class="btn btn-primary" id="btnLaunchCustom">🎬 Build Course From My Content</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Courses Queue -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>📚 Course Productions</h2>
+          </div>
+          <div id="coursesList" class="courses-list"></div>
+        </section>
+
+        <!-- Settings & Setup -->
+        <section class="panel">
+          <div class="panel-head">
+            <h2>⚙️ Office Settings (Ollama, TTS & YouTube OAuth)</h2>
+          </div>
+          <form id="settingsForm" class="form-grid">
+            <div class="field">
+              <label for="llmProvider">LLM Mode</label>
+              <select id="llmProvider">
+                <option value="auto">Auto (Ollama -> Offline Demo Fallback)</option>
+                <option value="ollama">Strict Local Ollama Only</option>
+                <option value="demo">Offline Curriculum Demo Engine</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ollamaUrl">Ollama URL</label>
+              <input id="ollamaUrl" type="text" value="http://localhost:11434" />
+            </div>
+            <div class="field">
+              <label for="strategistModel">Strategist / Editor Model</label>
+              <input id="strategistModel" type="text" value="qwen2.5:7b" />
+            </div>
+            <div class="field">
+              <label for="tutorModel">Tutor Coding Model</label>
+              <input id="tutorModel" type="text" value="qwen2.5-coder:7b" />
+            </div>
+            <div class="field">
+              <label for="ttsProvider">Voice Engine (TTS)</label>
+              <select id="ttsProvider">
+                <option value="auto">Auto (Edge Neural -> Kokoro -> macOS Offline)</option>
+                <option value="edge_tts">Edge-TTS Neural (Natural Telugu &amp; English)</option>
+                <option value="macos_say">macOS Offline Say (Rishi / Geeta / Daniel)</option>
+                <option value="kokoro">Kokoro-ONNX (Local Neural EN)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="settingsVoiceSelect">Default Voice Persona</label>
+              <select id="settingsVoiceSelect"></select>
+            </div>
+            <div class="field">
+              <label for="settingsStyleSelect">Visual Style Preset</label>
+              <select id="settingsStyleSelect">
+                <option value="telugu_tutor">Telugu Tech Tutor (Concept Diagrams + Live Browser Split)</option>
+                <option value="dark_studio">Classic Dark Code Studio</option>
+              </select>
+            </div>
+            <div class="field checkbox-field">
+              <label class="check-label">
+                <input id="settingsCaptionsCheck" type="checkbox" checked />
+                <span>Show bottom captions bar on slides</span>
+              </label>
+            </div>
+            <div class="field span-2 actions-bottom">
+              <button type="submit" class="btn btn-secondary">💾 Save Settings</button>
+            </div>
+          </form>
+          <div class="oauth-box" id="youtubeBox"></div>
+        </section>
+      </div>
+
+      <!-- Right Column: CEO Review Theater & Live Intercom -->
+      <div class="stack">
+        <section class="panel" id="ceoTheater">
+          <div class="panel-head">
+            <h2>👑 CEO Review & Publish Gate</h2>
+            <span class="pill pill-muted" id="selectedCourseStatus">Select a course</span>
+          </div>
+          <div id="courseDetailBody" class="empty-state">
+            Launch a course on the left or select an existing production to preview the rendered 1080p video, verified sandbox outputs, thumbnail, and YouTube Short.
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>💬 Office Intercom & Analytics Monitor</h2>
+          </div>
+          <div class="logs-box" id="logsBox"></div>
+          <div class="analytics-box" id="analyticsBox"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

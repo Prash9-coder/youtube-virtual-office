@@ -1,0 +1,6 @@
+# Core dependencies are already standard or pre-installed on Python 3.14:
+# pillow, playwright, numpy
+# Optional online high-quality Telugu/English neural TTS wrapper:
+edge-tts>=6.1.12
+# Optional local ONNX TTS (if Python wheel matches your architecture):
+# kokoro-onnx>=0.4.0

@@ -1,0 +1,24 @@
+# Runtime data & outputs
+workspace_data/
+*.mp4
+*.wav
+*.aiff
+*.mp3
+*.png
+*.db
+*.sqlite*
+
+# Secrets & OAuth
+.env
+client_secret*.json
+youtube_token*.json
+credentials*.json
+
+# Python / Node caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+node_modules/
+.DS_Store
+.env
